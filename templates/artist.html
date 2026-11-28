@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>{{.ArtistAllData.Name}}</title>
+</head>
+<body>
+    <main class="artist-wrap">
+        <a class="back" href="/">← All artists</a>
+
+        <div class="artist-page">
+            <img class="artist-img" src="{{.ArtistAllData.Image}}" alt="{{.ArtistAllData.Name}}">
+            <div class="artist-info">
+                <h1>{{.ArtistAllData.Name}}</h1>
+                <p class="meta">Formed {{.ArtistAllData.CreationDate}} · First album {{.ArtistAllData.FirstAlbum}}</p>
+
+                <h2 class="label">Members</h2>
+                <ul class="members">
+                    {{range .ArtistAllData.Members}}
+                        <li>{{.}}</li>
+                    {{end}}
+                </ul>
+
+                <h2 class="label">Tour locations</h2>
+                <ul class="members">
+                    {{range .ArtistLocations.Locations}}
+                        <li>{{.}}</li>
+                    {{end}}
+                </ul>
+
+                <h2 class="label">Tour dates</h2>
+                <ul class="members">
+                    {{range .ArtistDates.Dates}}
+                        <li>{{.}}</li>
+                    {{end}}
+                </ul>
+            </div>
+        </div>
+
+        <section class="concerts">
+            <h2 class="label">Concerts</h2>
+            <div class="concert-grid">
+                {{range $location, $dates := .ArtistDatesAndLocations.DatesLocations}}
+                    <div class="concert">
+                        <h4 class="city">{{$location}}</h4>
+                        <div class="dates">
+                            {{range $dates}}
+                                <span class="date">{{.}}</span>
+                            {{end}}
+                        </div>
+                    </div>
+                {{end}}
+            </div>
+        </section>
+    </main>
+</body>
+</html>

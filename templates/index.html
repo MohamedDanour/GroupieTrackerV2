@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="/static/style.css">
+    <title>Groupie Tracker</title>
+</head>
+<body>
+        <h1>Groupie tracker</h1>
+        <input type="text" placeholder="Find an artist">
+                <div class="container">
+                {{range .}} <!-- this part gets repeated each time for every artist --> 
+                    <a href="/artist?id={{.Id}}">
+                <div class="artist">
+                    <img src="{{.Image}}" alt="{{.Name}}">
+                    <h3 >{{.Name}}</h3>
+                    <h4 >{{.FirstAlbum}}</h4>
+                    <h4 >{{.CreationDate}}</h4>
+                </div>
+                </a>
+
+                {{end}}
+            </div>
+            
+</body>
+</html>
