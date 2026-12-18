@@ -7,10 +7,46 @@
     <title>Groupie Tracker</title>
 </head>
 <body>
-        <h1>Groupie tracker</h1>
-        <input type="text" placeholder="Find an artist">
+    <h1><a href="/">Groupie tracker</a></h1>
+    <form action="/" method="GET">
+            <p>Created between
+        <select name="minCreation">
+            <option value="">From</option>
+            {{range .CreationYears}}<option value="{{.}}">{{.}}</option>{{end}}
+        </select>
+        <select name="maxCreation">
+            <option value="">To</option>
+            {{range .CreationYears}}<option value="{{.}}">{{.}}</option>{{end}}
+        </select>
+    </p>
+    <p>First album between
+        <select name="minAlbum">
+            <option value="">From</option>
+            {{range .AlbumYears}}<option value="{{.}}">{{.}}</option>{{end}}
+        </select>
+        <select name="maxAlbum">
+            <option value="">To</option>
+            {{range .AlbumYears}}<option value="{{.}}">{{.}}</option>{{end}}
+        </select>
+    </p>
+    <p>Members:
+        <label><input type="checkbox" name="members" value="1"> 1</label>
+        <label><input type="checkbox" name="members" value="2"> 2</label>
+        <label><input type="checkbox" name="members" value="3"> 3</label>
+        <label><input type="checkbox" name="members" value="4"> 4</label>
+        <label><input type="checkbox" name="members" value="5"> 5</label>
+        <label><input type="checkbox" name="members" value="6"> 6</label>
+        <label><input type="checkbox" name="members" value="7"> 7</label>
+        <label><input type="checkbox" name="members" value="8"> 8</label>
+    </p>
+    <p>Concert location
+        <input type="text" name="locations" placeholder="e.g. texas-usa">
+    </p>
+    <button type="submit">Filter</button>
+    <a href="/">Show all</a>
+</form>
                 <div class="container">
-                {{range .}} <!-- this part gets repeated each time for every artist --> 
+                {{range .Artists}} <!-- this part gets repeated each time for every artist --> 
                     <a href="/artist?id={{.Id}}">
                 <div class="artist">
                     <img src="{{.Image}}" alt="{{.Name}}">

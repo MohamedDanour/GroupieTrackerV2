@@ -26,42 +26,25 @@ body {
     padding: 64px 32px 96px;
 }
 
+/* ---------- Title ---------- */
+
 h1 {
     max-width: 1160px;
     margin: 0 auto 28px;
-    font-size: 1.9rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
     padding-bottom: 20px;
     border-bottom: 1px solid var(--line);
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-transform: uppercase;   /* GROUPIE TRACKER */
+    letter-spacing: 0.35em;      /* wide spacing between letters */
 }
 
-input[type="text"] {
-    display: block;
-    width: 100%;
-    max-width: 1160px;
-    height: 50px;
-    margin: 0 auto 36px;
-    padding: 0 20px 0 48px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    color: var(--text);
-    background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat 18px center;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    box-shadow: var(--shadow);
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+h1 a {
+    color: inherit;
+    text-decoration: none;
 }
 
-input[type="text"]::placeholder {
-    color: var(--muted);
-}
-
-input[type="text"]:focus {
-    border-color: #c9cdd4;
-    box-shadow: 0 0 0 4px rgba(28, 30, 33, 0.06), var(--shadow);
-}
+/* ---------- Artist grid ---------- */
 
 .container {
     display: grid;
@@ -138,14 +121,9 @@ input[type="text"]:focus {
     }
 
     h1 {
-        font-size: 1.5rem;
+        font-size: 1.1rem;
+        letter-spacing: 0.25em;
         margin-bottom: 20px;
-    }
-
-    input[type="text"] {
-        height: 44px;
-        margin-bottom: 24px;
-        font-size: 16px;
     }
 
     .container {
@@ -164,8 +142,7 @@ input[type="text"]:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .artist,
-    input[type="text"] {
+    .artist {
         transition: none;
     }
 
@@ -229,12 +206,15 @@ input[type="text"]:focus {
     padding: 36px 40px;
 }
 
+/* the artist name keeps its normal style (not the wide title style) */
 .artist-info h1 {
     max-width: none;
     margin: 0 0 8px;
     padding: 0;
     border: none;
     font-size: 2.2rem;
+    text-transform: none;
+    letter-spacing: -0.02em;
 }
 
 .meta {
@@ -265,6 +245,10 @@ input[type="text"]:focus {
     background: var(--bg);
     border: 1px solid var(--line);
     border-radius: 999px;
+}
+
+.members + .label {
+    margin-top: 22px;
 }
 
 .concerts {
@@ -318,8 +302,6 @@ input[type="text"]:focus {
     border-radius: 999px;
 }
 
-/* ---------- Small screens ---------- */
-
 @media (max-width: 700px) {
     .artist-page {
         flex-direction: column;
@@ -342,52 +324,138 @@ input[type="text"]:focus {
     }
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 32px 16px 64px;
-    }
-
-    h1 {
-        font-size: 1.5rem;
-        margin-bottom: 20px;
-    }
-
-    input[type="text"] {
-        height: 44px;
-        margin-bottom: 24px;
-        font-size: 16px;
-    }
-
-    .container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-    }
-
-    .artist {
-        padding: 8px 8px 12px;
-        border-radius: 12px;
-    }
-
-    .artist img {
-        border-radius: 8px;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .artist,
     .back,
-    .concert,
-    input[type="text"] {
+    .concert {
         transition: none;
     }
 
-    .artist:hover,
     .back:hover,
     .concert:hover {
         transform: none;
     }
 }
 
-.members + .label {
-    margin-top: 22px;
+/* ---------- Filters ---------- */
+
+/* the filter box: same width and look as the artist grid */
+form {
+    max-width: 1160px;
+    margin: 0 auto 36px;
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 32px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* one filter: its text and its boxes on one line */
+form p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* dropdowns + location box */
+form input[type="number"],
+form input[type="text"],
+form select {
+    height: 36px;
+    padding: 0 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+/* the location box is wider */
+form input[type="text"] {
+    width: 170px;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #c9cdd4;
+}
+
+/* member checkboxes: pills, like the members on the artist page */
+form label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* hide the real tick box: the whole pill is clickable */
+form label input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+form label:hover {
+    border-color: #c9cdd4;
+}
+
+/* a ticked pill turns dark */
+form label:has(input:checked) {
+    color: var(--surface);
+    background: var(--text);
+    border-color: var(--text);
+}
+
+/* outline when using the keyboard (Tab key) */
+form label:has(input:focus-visible) {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+/* Filter button */
+form button {
+    height: 36px;
+    padding: 0 22px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--surface);
+    background: var(--text);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+form button:hover {
+    opacity: 0.85;
+}
+
+/* Show all link */
+form a {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+form a:hover {
+    color: var(--text);
 }
