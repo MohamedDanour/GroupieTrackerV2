@@ -20,10 +20,12 @@ func (app *App) home(w http.ResponseWriter, r *http.Request) {
 		renderError(w, http.StatusNotFound, "page not found")
 		return
 	}
-	
+
 	// 1. what does the user want?
-	urlValues := r.URL.Query()
+	urlValues := r.URL.Query() 
+	// http://localhost:8080/?minCreation=1958&maxCreation=1961&minAlbum=&maxAlbum=&locations=
 	filters, err := parseFilters(urlValues)
+
 	if err != nil {
 		renderError(w, http.StatusBadRequest, "bad filter values")
 		return
@@ -50,8 +52,17 @@ func (app *App) home(w http.ResponseWriter, r *http.Request) {
 	for _, item := range locationIndex.Index {
 		locationsByID[item.Id] = item.Locations
 	}
+	/*
+		locationsByID[1] = ["north_carolina-usa" "georgia-usa" …] Queen, 8 locations
+
+		locationsByID[2] = ["playa_del_carmen-mexico" "papeete-french_polynesia" …] SOJA, 3 locations
+
+		locationsByID[3] = ["london-uk" "lausanne-switzerland" …] Pink Floyd, 3 locations
+
+	*/
 
 	// 5. keep only the artists that pass every gate
+	// Why! It is because the Artist struct has no concert locations, so the location check needs this extra list.
 	var kept []Artist
 	for _, artist := range artists {
 		if matches(artist, locationsByID[artist.Id], filters) {
@@ -62,6 +73,7 @@ func (app *App) home(w http.ResponseWriter, r *http.Request) {
 		Artists:       kept,
 		CreationYears: years(1958, 2015),
 		AlbumYears:    years(1963, 2018),
+		Locations:     uniqueLocations(locationIndex.Index),
 	}
 	// 6. show only the kept artists
 	err = app.tmpl.ExecuteTemplate(w, "index.html", page)

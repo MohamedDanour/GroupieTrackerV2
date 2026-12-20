@@ -40,7 +40,10 @@
         <label><input type="checkbox" name="members" value="8"> 8</label>
     </p>
     <p>Concert location
-        <input type="text" name="locations" placeholder="e.g. texas-usa">
+        <select name="locations">
+            <option value="">All locations</option>
+            {{range .Locations}}<option value="{{.}}">{{.}}</option>{{end}}
+        </select>
     </p>
     <button type="submit">Filter</button>
     <a href="/">Show all</a>
