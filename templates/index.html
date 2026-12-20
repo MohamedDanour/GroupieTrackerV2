@@ -20,11 +20,11 @@
         </select>
     </p>
     <p>First album between
-        <select name="minAlbum">
+        <select id="minAlbum" name="minAlbum">
             <option value="">From</option>
             {{range .AlbumYears}}<option value="{{.}}">{{.}}</option>{{end}}
         </select>
-        <select name="maxAlbum">
+        <select id="maxAlbum" name="maxAlbum">
             <option value="">To</option>
             {{range .AlbumYears}}<option value="{{.}}">{{.}}</option>{{end}}
         </select>

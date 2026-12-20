@@ -1,6 +1,12 @@
 const minc = document.querySelector("#minCreation")
 const maxc = document.querySelector("#maxCreation")
 
+const mina = document.querySelector("#minAlbum")
+const maxa = document.querySelector("#maxAlbum")
+
+console.log(mina)
+console.log(maxa)
+
 function CheckOther(relevant, other, ismin) {
     const current_val = relevant.value
     const other_val = other.value
@@ -10,8 +16,8 @@ function CheckOther(relevant, other, ismin) {
     }
 
     if (
-        (ismin && current_val > other_val) ||
-        (!ismin && current_val < other_val)
+        (ismin && Number(current_val) > Number(other_val)) ||
+        (!ismin && Number(current_val) < Number(other_val))
     ) {
         other.value = ""
     }
@@ -23,6 +29,25 @@ minc.addEventListener("change", () => {
 maxc.addEventListener("change", () => {
     CheckOther(maxc, minc, false)
 })
+
+
+mina.addEventListener("change", () => {
+    CheckOther(mina, maxa, true)
+})
+
+maxa.addEventListener("change", () =>  {
+    CheckOther(maxa, mina, false)
+})
+
+
+
+
+
+
+
+
+
+
 /*
 minc.addEventListener("change", () => {
     const min_sel = minc.value
