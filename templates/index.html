@@ -10,11 +10,11 @@
     <h1><a href="/">Groupie tracker</a></h1>
     <form action="/" method="GET">
             <p>Created between
-        <select name="minCreation">
+        <select id="minCreation" name="minCreation">
             <option value="">From</option>
             {{range .CreationYears}}<option value="{{.}}">{{.}}</option>{{end}}
         </select>
-        <select name="maxCreation">
+        <select id="maxCreation" name="maxCreation">
             <option value="">To</option>
             {{range .CreationYears}}<option value="{{.}}">{{.}}</option>{{end}}
         </select>
@@ -48,19 +48,20 @@
     <button type="submit">Filter</button>
     <a href="/">Show all</a>
 </form>
-                <div class="container">
-                {{range .Artists}} <!-- this part gets repeated each time for every artist --> 
-                    <a href="/artist?id={{.Id}}">
-                <div class="artist">
-                    <img src="{{.Image}}" alt="{{.Name}}">
-                    <h3 >{{.Name}}</h3>
-                    <h4 >{{.FirstAlbum}}</h4>
-                    <h4 >{{.CreationDate}}</h4>
-                </div>
-                </a>
-
-                {{end}}
+        <div class="container">
+            {{range .Artists}} <!-- this part gets repeated each time for every artist --> 
+        <a href="/artist?id={{.Id}}">
+            <div class="artist">
+                <img src="{{.Image}}" alt="{{.Name}}">
+                <h3 >{{.Name}}</h3>
+                <h4 >{{.FirstAlbum}}</h4>
+                <h4 >{{.CreationDate}}</h4>
             </div>
-            
+        </a>
+
+        {{end}}
+    </div>
+    
+    <script src="/static/script.js"></script>
 </body>
 </html>
