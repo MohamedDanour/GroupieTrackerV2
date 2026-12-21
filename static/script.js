@@ -36,33 +36,3 @@ mina.addEventListener("change", () => {
 maxa.addEventListener("change", () =>  {
     CheckOther(maxa, mina, false)
 })
-
-
-
-
-
-
-
-
-
-
-/*
-minc.addEventListener("change", () => {
-    const min_sel = minc.value
-
-    for (const option of maxc.options) {
-        if (min_sel === "") {
-            option.hidden = false
-            continue
-        }
-        if (option.value === "") {
-            continue
-        }
-    
-        if (option.value < min_sel) {
-            option.hidden = true
-        } else {
-            option.hidden = false
-        }
-    }
-})*/
