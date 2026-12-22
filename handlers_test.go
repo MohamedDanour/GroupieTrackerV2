@@ -23,6 +23,7 @@ func fakeAPI() *httptest.Server {
 	mux.HandleFunc("/api/artists/1", reply(`{"id":1,"name":"Queen","image":"queen.jpg","members":["Freddie Mercury","Brian May"],"creationDate":1970,"firstAlbum":"14-12-1973"}`))
 	mux.HandleFunc("/api/artists/999", reply(`{"id":0,"name":""}`))
 	mux.HandleFunc("/api/relation/1", reply(`{"id":1,"datesLocations":{"london-uk":["10-02-2020"]}}`))
+	mux.HandleFunc("/api/locations", reply(`{"index":[{"id":1,"locations":["london-uk"]}]}`))
 	mux.HandleFunc("/api/locations/1", reply(`{"id":1,"locations":["london-uk"]}`))
 	mux.HandleFunc("/api/dates/1", reply(`{"id":1,"dates":["10-02-2020"]}`))
 	return httptest.NewServer(mux)
@@ -58,7 +59,6 @@ func TestHome(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			req := httptest.NewRequest(tt.method, tt.path, nil)
 			rec := httptest.NewRecorder()
-			
 
 			app.home(rec, req)
 

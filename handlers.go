@@ -6,6 +6,9 @@ import (
 	"strconv"
 )
 
+// var tmpl *template.Template
+// var baseUrl := "http://groupietracker.01edu.ai/api"
+// The HTML doesn't change while the server runs, so I read it once at startup instead of on every visit.
 func renderError(w http.ResponseWriter, status int, message string) {
 	w.WriteHeader(status)    // for the network
 	w.Write([]byte(message)) // what is being displayed in the page
@@ -22,10 +25,12 @@ func (app *App) home(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// 1. what does the user want?
-	urlValues := r.URL.Query() 
+	urlValues := r.URL.Query()
+
 	// http://localhost:8080/?minCreation=1958&maxCreation=1961&minAlbum=&maxAlbum=&locations=
 	filters, err := parseFilters(urlValues)
-
+	// // gives back:
+	// filters = {MinCreation: 1993, MaxCreation: 0, MinAlbum: 0, MaxAlbum: 0, Members: [], Locations: ""}
 	if err != nil {
 		renderError(w, http.StatusBadRequest, "bad filter values")
 		return
@@ -39,7 +44,7 @@ func (app *App) home(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// 3. get all locations (gate 4 needs them)
+	// 3. get all locations we will use it next
 	var locationIndex LocationIndex
 	err = fetchJSON(app.baseURL+"/locations", &locationIndex)
 	if err != nil {
@@ -48,10 +53,7 @@ func (app *App) home(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// 4. artist ID → that artist's locations
-	locationsByID := make(map[int][]string)
-	for _, item := range locationIndex.Index {
-		locationsByID[item.Id] = item.Locations
-	}
+	//the artist's ID AS key	// the artist's locations AKA value
 	/*
 		locationsByID[1] = ["north_carolina-usa" "georgia-usa" …] Queen, 8 locations
 
@@ -60,15 +62,58 @@ func (app *App) home(w http.ResponseWriter, r *http.Request) {
 		locationsByID[3] = ["london-uk" "lausanne-switzerland" …] Pink Floyd, 3 locations
 
 	*/
+	locationsByID := make(map[int][]string)
+	for _, item := range locationIndex.Index {
+		locationsByID[item.Id] = item.Locations
+		// 	round 1: item = {Id: 1, Locations: ["north_carolina-usa" "georgia-usa" ...]}
+		// 	item.Locations = ["north_carolina-usa" "georgia-usa" ...]
+	}
 
 	// 5. keep only the artists that pass every gate
 	// Why! It is because the Artist struct has no concert locations, so the location check needs this extra list.
+	// example in case someone tried to ask more fammmmmmm
+	/*
+			artist = Artist{
+			Id:           1,
+			Image:        "https://groupietrackers.01edu.ai/api/images/queen.jpeg",
+			Name:         "Queen",
+			Members:      ["Freddie Mercury" "Brian May" "John Daecon" "Roger Meddows-Taylor" "Mike Grose" "Barry Mitchell" "Doug Fogie"],
+			CreationDate: 1970,
+			FirstAlbum:   "14-12-1973",
+		}
+
+		// 2. locationsByID[artist.Id]: artist.Id is 1, so Go looks up locationsByID[1]
+
+		locationsByID[1] = ["north_carolina-usa" "georgia-usa" "los_angeles-usa" "saitama-japan"
+		                    "osaka-japan" "nagoya-japan" "penrose-new_zealand" "dunedin-new_zealand"]
+
+		// 3. filters: what the user chose, the same in every round
+		filters = {MinCreation: 0, MaxCreation: 0, MinAlbum: 0, MaxAlbum: 0, Members: [], Locations: "texas-usa"}
+
+
+	*/
 	var kept []Artist
 	for _, artist := range artists {
 		if matches(artist, locationsByID[artist.Id], filters) {
 			kept = append(kept, artist)
 		}
 	}
+	/*
+			// round 1
+			// artist                   = Queen, CreationDate 1970
+			// locationsByID[artist.Id] = locationsByID[1] = ["north_carolina-usa" "georgia-usa" ...]
+			// matches: 1970 < 1995 → false
+			// kept = []
+
+		// round 2
+		// artist                   = SOJA, CreationDate 1997
+		// locationsByID[artist.Id] = locationsByID[2] = ["playa_del_carmen-mexico" "papeete-french_polynesia" ...]
+		// matches: 1997 < 1995? no, nothing else chosen → true
+		// kept = [SOJA]
+
+
+	*/
+
 	page := HomePage{
 		Artists:       kept,
 		CreationYears: years(1958, 2015),
@@ -92,6 +137,7 @@ func (app *App) artist(w http.ResponseWriter, r *http.Request) {
 	if err != nil || num < 1 {
 		renderError(w, http.StatusBadRequest, "invalid artist id")
 		return
+
 	}
 	var artist Artist
 	err = fetchJSON(app.baseURL+"/artists/"+id, &artist)

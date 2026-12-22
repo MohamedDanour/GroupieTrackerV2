@@ -14,7 +14,7 @@ type Location struct {
 	Locations []string `json:"locations"`
 }
 
-type Date struct {	
+type Date struct {
 	Id    int      `json:"id"`
 	Dates []string `json:"dates"`
 }
@@ -32,5 +32,5 @@ type ArtistPage struct {
 	ArtistAllData           Artist
 	ArtistDatesAndLocations Relation
 	ArtistLocations         Location
-	ArtistDates             Date	
+	ArtistDates             Date
 }

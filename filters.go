@@ -22,6 +22,7 @@ type Filters struct {
 	// many two ["1" "2" "3"]
 }
 
+// what goes in // what goes out
 func parseFilters(q url.Values) (Filters, error) {
 	var filters Filters
 	minCreation := q.Get("minCreation")
@@ -70,7 +71,6 @@ func parseFilters(q url.Values) (Filters, error) {
 	}
 
 	filters.Locations = q.Get("locations")
-
 	return filters, nil // nil means there are no error fam
 
 }
@@ -113,13 +113,24 @@ func matches(artist Artist, locations []string, filters Filters) bool {
 // playedIn reports whether any concert location is inside any picked region.
 // locations: this band's concerts, e.g. ["seattle-washington-usa", "london-uk"]
 // picked:    regions the user ticked, e.g. ["washington-usa"]
+/*
+
+ round 1: loc = "north_carolina-usa"    == "texas-usa"? no
+	round 2: loc = "georgia-usa"           == "texas-usa"? no
+	 round 3: loc = "los_angeles-usa"       == "texas-usa"? no
+	 round 4: loc = "saitama-japan"         == "texas-usa"? no
+	 round 5: loc = "osaka-japan"           == "texas-usa"? no
+	 round 6: loc = "nagoya-japan"          == "texas-usa"? no
+	 round 7: loc = "penrose-new_zealand"   == "texas-usa"? no
+	 round 8: loc = "dunedin-new_zealand"   == "texas-usa"? no
+
+*/
 func playedIn(locations []string, picked string) bool {
 	// each ticked region
 	for _, loc := range locations { // each concert of this band
 		if loc == picked || strings.HasSuffix(loc, "-"+picked) {
 			return true // found one match → that's enough
 		}
-
 	}
 	return false // checked everything, no match
 }
@@ -137,7 +148,10 @@ func uniqueLocations(index []Location) []string {
 	var list []string
 	for _, item := range index { // each artist
 		for _, loc := range item.Locations { // each concert location of that artist
+			// item = {Id: 1, Locations: ["north_carolina-usa" "georgia-usa" ...]}
+
 			if !slices.Contains(list, loc) {
+				// only item.Locations is used, item.Id is never touched
 				list = append(list, loc)
 			}
 		}

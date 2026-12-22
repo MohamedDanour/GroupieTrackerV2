@@ -17,7 +17,7 @@ func main() {
 	app := &App{
 		tmpl:    tmpl,
 		baseURL: "https://groupietrackers.01edu.ai/api",
-	}	
+	}
 
 	// CSS and other files from the static/ folder
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
